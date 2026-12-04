@@ -3,8 +3,8 @@
 A Discord `/summary` bot (**Recap-a-Bara**) for a friend-group server. It runs on
 HeilandBay (TrueNAS) and gets its summaries from ollama on hyperBox, so **chat
 text stays on the LAN**. Outside traffic is Discord, plus Instagram when someone
-posts an Instagram link (see below). Only the link itself is fetched; nothing
-from the chat is sent anywhere.
+posts an Instagram link and reposting is on (it's off; see below). Only the link
+itself is fetched; nothing from the chat is sent anywhere.
 
 ```
 Discord ──▶ bot (HeilandBay, /mnt/apps/discord-summary/stack)
@@ -36,6 +36,9 @@ checked against the chat. The benchmark below is why: misattribution is the
 models' most common error.
 
 ## Instagram links
+
+> **Disabled since 2026-12-03** (`INSTAGRAM: "0"` in the compose file). The code
+> is still here; set it back to `"1"` and `docker compose up -d` to re-enable.
 
 Anyone without an Instagram account just sees a login wall, so the bot reposts
 Instagram links as attachments. A post, reel or IGTV link in any channel the bot
